@@ -1,0 +1,768 @@
+[
+  {
+    "id": "film-credits",
+    "title": "Film Credits",
+    "category": "3D Total",
+    "categorySlug": "3d",
+    "video": "/videos/film-credits.mp4",
+    "thumbnail": "/thumbnails/film-credits.jpg",
+    "software": [
+      "Blender",
+      "Nuke"
+    ],
+    "techniques": [
+      "3D Animation",
+      "Motion Design",
+      "Lighting",
+      "Rendering",
+      "Compositing"
+    ],
+    "overview": "A fully 3D animated end-credit sequence created for a short film, featuring floating typography and cinematic motion within a stylized void environment.",
+    "challenges": "Adapting to different directors' visions while maintaining technical excellence across varied production environments.",
+    "duration": "2:10",
+    "resolution": "HD (1920 × 1080)",
+    "role": "3D Artist",
+    "year": "2025",
+    "youtubeId": "UtCbrFoMIQU"
+  },
+  {
+    "id": "3d-renders-compilation",
+    "title": "3D Renders Compilation",
+    "category": "3D Total",
+    "categorySlug": "3d",
+    "video": "/videos/3d-renders-compilation.mp4",
+    "thumbnail": "/thumbnails/3d-renders-compilation.jpg",
+    "software": [
+      "Blender"
+    ],
+    "techniques": [
+      "3D Modeling",
+      "Lighting",
+      "Rendering",
+      "Animation",
+      "Simulations",
+      "Compositing"
+    ],
+    "overview": "A curated compilation showcasing a variety of 3D renders, highlighting modeling, lighting, animation, simulations, and photorealistic rendering across multiple personal and commercial projects.",
+    "challenges": "Achieving photorealistic lighting with complex global illumination while keeping render times manageable. Balancing artistic vision with technical constraints.",
+    "duration": "TBD",
+    "resolution": "HD (1920 × 1080)",
+    "role": "3D Artist",
+    "year": "2022–2026",
+    "youtubeId": "EIOFRijDw6Q"
+  },
+  {
+    "id": "doctor-strange-portal",
+    "title": "Doctor Strange Portal",
+    "category": "3D Total",
+    "categorySlug": "3d",
+    "video": "/videos/doctor-strange-portal.mp4",
+    "thumbnail": "/thumbnails/doctor-strange-portal.jpg",
+    "software": [
+      "Blender"
+    ],
+    "techniques": [
+      "Particle Simulation",
+      "Procedural Effects",
+      "Lighting",
+      "Rendering"
+    ],
+    "overview": "A fully 3D recreation of the iconic magical portal effect using procedural particles and dynamic simulations to capture its cinematic appearance.",
+    "challenges": "Choreographing dense particle systems to read clearly at speed while keeping the glow and depth believable when composited over live footage.",
+    "duration": "0:08",
+    "resolution": "HD (1920 × 1080)",
+    "role": "3D Artist",
+    "year": "2023",
+    "youtubeId": "Ajj5eHxEvms"
+  },
+  {
+    "id": "dune-environment",
+    "title": "Dune Environment",
+    "category": "3D Total",
+    "categorySlug": "3d",
+    "video": "/videos/dune-environment.mp4",
+    "thumbnail": "/thumbnails/dune-environment.jpg",
+    "software": [
+      "Blender",
+      "Unreal Engine 5"
+    ],
+    "techniques": [
+      "Environment Design",
+      "Terrain Creation",
+      "Lighting",
+      "Rendering",
+      "Real-time Visualization"
+    ],
+    "overview": "A cinematic desert environment inspired by the visual style of Dune, featuring large-scale landscapes, atmospheric lighting, and realistic terrain rendering.",
+    "challenges": "Simulating realistic sand particle behavior and achieving the film's distinctive desaturated color palette while maintaining visual depth across massive distances.",
+    "duration": "0:20",
+    "resolution": "HD (1920 × 1080)",
+    "role": "3D Environment Artist",
+    "year": "2025",
+    "youtubeId": "MzEgWv68MnQ"
+  },
+  {
+    "id": "smoke-simulation",
+    "title": "Smoke Simulation",
+    "category": "3D Total",
+    "categorySlug": "3d",
+    "video": "/videos/smoke-simulation.mp4",
+    "thumbnail": "/thumbnails/smoke-simulation.jpg",
+    "software": [
+      "Blender"
+    ],
+    "techniques": [
+      "Smoke Simulation",
+      "Volumetrics",
+      "Lighting",
+      "Rendering"
+    ],
+    "overview": "A fully 3D smoke simulation featuring a humanoid figure formed entirely from volumetric smoke, demonstrating realistic fluid dynamics and atmospheric rendering.",
+    "challenges": "Balancing simulation resolution against bake/render time while keeping the smoke's motion physically believable.",
+    "duration": "0:04",
+    "resolution": "HD (1920 × 1080)",
+    "role": "3D Artist",
+    "year": "2024",
+    "youtubeId": "_ShiOQGRX7U"
+  },
+  {
+    "id": "vintage-car",
+    "title": "Vintage Car",
+    "category": "3D Total",
+    "categorySlug": "3d",
+    "video": "/videos/vintage-car.mp4",
+    "thumbnail": "/thumbnails/vintage-car.jpg",
+    "software": [
+      "Blender"
+    ],
+    "techniques": [
+      "3D Modeling",
+      "Vehicle Animation",
+      "Texturing",
+      "Lighting"
+    ],
+    "overview": "A cinematic 3D animation of a vintage car driving across a textured concrete surface, emphasizing realistic lighting, materials, and smooth vehicle animation.",
+    "challenges": "Achieving convincing aged materials, particularly the subtle imperfections in chrome and paint that make an object feel real rather than CG.",
+    "duration": "0:29",
+    "resolution": "HD (1920 × 1080)",
+    "role": "3D Artist",
+    "year": "2024",
+    "youtubeId": "QL0iiRj5JxA"
+  },
+  {
+    "id": "water-simulation",
+    "title": "Water Simulation",
+    "category": "3D Total",
+    "categorySlug": "3d",
+    "video": "/videos/water-simulation.mp4",
+    "thumbnail": "/thumbnails/water-simulation.jpg",
+    "software": [
+      "Blender"
+    ],
+    "techniques": [
+      "Fluid Simulation",
+      "Lighting",
+      "Rendering",
+      "Physics Simulation",
+      "Compositing"
+    ],
+    "overview": "A fully 3D fluid simulation depicting water flooding a hallway, showcasing realistic fluid behaviour, environmental interaction, and cinematic lighting.",
+    "challenges": "Keeping fluid mesh resolution high enough for convincing caustics without simulation times becoming unmanageable.",
+    "duration": "0:13",
+    "resolution": "HD (1920 × 1080)",
+    "role": "3D Artist",
+    "year": "2023",
+    "youtubeId": "nYN88N6D6bo"
+  },
+  {
+    "id": "wooden-toy-car",
+    "title": "Wooden Toy Car",
+    "category": "3D Total",
+    "categorySlug": "3d",
+    "video": "/videos/wooden-toy-car.mp4",
+    "thumbnail": "/thumbnails/wooden-toy-car.jpg",
+    "software": [
+      "Blender"
+    ],
+    "techniques": [
+      "3D Modeling",
+      "Animation",
+      "Physics Simulation",
+      "Lighting",
+      "Rendering"
+    ],
+    "overview": "A stylized 3D animation of a wooden toy car rolling across a desk before falling from the edge, demonstrating physics-based animation and detailed product rendering.",
+    "challenges": "Convincing subsurface scattering in wood materials and setting up a product photography-style lighting rig inside Blender.",
+    "duration": "0:16",
+    "resolution": "HD (1920 × 1080)",
+    "role": "3D Artist",
+    "year": "2023",
+    "youtubeId": "zkocUHQZ20Q"
+  },
+  {
+    "id": "nike-commercial",
+    "title": "Nike Commercial",
+    "category": "3D Total",
+    "categorySlug": "3d",
+    "video": "/videos/nike-commercial.mp4",
+    "thumbnail": "/thumbnails/nike-commercial.jpg",
+    "software": [
+      "Blender",
+      "After Effects"
+    ],
+    "techniques": [
+      "Product Visualization",
+      "CGI Integration",
+      "Match Moving",
+      "Lighting",
+      "Rendering",
+      "Compositing"
+    ],
+    "overview": "A CGI product commercial featuring a floating Nike shoe seamlessly integrated into live-action footage, combining photorealistic 3D rendering with cinematic compositing.",
+    "challenges": "Maintaining brand accuracy in material recreation and achieving the high-contrast, punchy look synonymous with Nike's advertising.",
+    "duration": "0:10",
+    "resolution": "HD (1920 × 1080)",
+    "role": "3D Artist",
+    "year": "2025",
+    "youtubeId": "QuJd18laIcw"
+  },
+  {
+    "id": "fab-decor-3d",
+    "title": "Fab Decor",
+    "category": "3D Total",
+    "categorySlug": "3d",
+    "video": "/videos/fab-decor-3d.mp4",
+    "thumbnail": "/thumbnails/fab-decor-3d.jpg",
+    "software": [
+      "Blender"
+    ],
+    "techniques": [
+      "Product Visualization",
+      "3D Modeling",
+      "Lighting",
+      "Rendering",
+      "Animation",
+      "Compositing"
+    ],
+    "overview": "A collection of 3D promotional renders and animated reels created for a furniture and interior design brand, showcasing products through photorealistic visualization and cinematic motion.",
+    "challenges": "Matching CG material response to the brand's real-world photography so renders and photos sit seamlessly side by side.",
+    "duration": "TBD",
+    "resolution": "HD (1920 × 1080)",
+    "role": "3D Artist",
+    "year": "2022",
+    "youtubeId": "JNQQ5yP_aoI"
+  },
+  {
+    "id": "film-intro",
+    "title": "Film Intro",
+    "category": "3D Total",
+    "categorySlug": "3d",
+    "video": "/videos/film-intro.mp4",
+    "thumbnail": "/thumbnails/film-intro.jpg",
+    "software": [
+      "Blender"
+    ],
+    "techniques": [
+      "Motion Design",
+      "3D Animation",
+      "Lighting",
+      "Rendering",
+      "Compositing"
+    ],
+    "overview": "A cinematic 3D production logo animation featuring a film projector that illuminates the screen to reveal the production house name through dramatic lighting and motion.",
+    "challenges": "Keeping the animation short and punchy while still giving the logo reveal enough weight and polish.",
+    "duration": "0:21",
+    "resolution": "HD (1920 × 1080)",
+    "role": "3D Artist",
+    "year": "2022",
+    "youtubeId": "-CXsh_h-XnI"
+  },
+  {
+    "id": "cloth-simulation",
+    "title": "Cloth Simulation",
+    "category": "3D Total",
+    "categorySlug": "3d",
+    "video": "/videos/cloth-simulation.mp4",
+    "thumbnail": "/thumbnails/cloth-simulation.jpg",
+    "software": [
+      "Blender"
+    ],
+    "techniques": [
+      "Cloth Simulation",
+      "Physics Simulation",
+      "Lighting",
+      "Material Shading",
+      "Rendering"
+    ],
+    "overview": "A physics-based cloth simulation featuring a transparent fabric naturally draping over a series of cubes, demonstrating realistic cloth dynamics and material behaviour.",
+    "challenges": "Tuning cloth stiffness and collision settings to avoid clipping and jitter while keeping the fabric motion natural.",
+    "duration": "0:07",
+    "resolution": "HD (1920 × 1080)",
+    "role": "3D Artist",
+    "year": "2022",
+    "youtubeId": "jQlgDgjthbc"
+  },
+  {
+    "id": "iphone-commercial",
+    "title": "iPhone Commercial",
+    "category": "3D Total",
+    "categorySlug": "3d",
+    "video": "/videos/iphone-commercial.mp4",
+    "thumbnail": "/thumbnails/iphone-commercial.jpg",
+    "software": [
+      "Blender"
+    ],
+    "techniques": [
+      "Product Visualization",
+      "3D Modeling",
+      "Animation",
+      "Lighting",
+      "Rendering",
+      "Compositing"
+    ],
+    "overview": "A fully CGI product commercial inspired by Apple's signature advertising style, focusing on cinematic lighting, smooth camera movement, and premium product visualization.",
+    "challenges": "Recreating Apple's signature minimal aesthetic — precise reflections, subtle shadows, and immaculate surfacing — entirely in CG.",
+    "duration": "0:16",
+    "resolution": "HD (1920 × 1080)",
+    "role": "3D Artist",
+    "year": "2022",
+    "youtubeId": "jc21UeFJUM8"
+  },
+  {
+    "id": "nature-chair",
+    "title": "Nature Chair",
+    "category": "3D Total",
+    "categorySlug": "3d",
+    "video": "/videos/nature-chair.mp4",
+    "thumbnail": "/thumbnails/nature-chair.jpg",
+    "software": [
+      "Blender"
+    ],
+    "techniques": [
+      "Product Visualization",
+      "Environment Design",
+      "Lighting",
+      "Material Shading",
+      "Rendering"
+    ],
+    "overview": "A photorealistic 3D render featuring a modern chair placed within a minimalist concrete interior surrounded by natural elements, exploring the contrast between architecture and nature.",
+    "challenges": "Balancing the product's studio-lit clarity against a naturalistic outdoor environment without either element looking out of place.",
+    "duration": "0:10",
+    "resolution": "HD (1920 × 1080)",
+    "role": "3D Artist",
+    "year": "2023",
+    "youtubeId": "BgmnkvzM1VM"
+  },
+  {
+    "id": "redbull",
+    "title": "Redbull",
+    "category": "3D Total",
+    "categorySlug": "3d",
+    "video": "/videos/redbull.mp4",
+    "thumbnail": "/thumbnails/redbull.jpg",
+    "software": [
+      "Blender"
+    ],
+    "techniques": [
+      "Product Visualization",
+      "3D Modeling",
+      "Lighting",
+      "Material Shading",
+      "Rendering"
+    ],
+    "overview": "A series of stylized 3D product renders featuring Red Bull cans in surreal, eye-inspired compositions, emphasizing creative lighting, composition, and premium product visualization.",
+    "challenges": "Simulating a convincing liquid splash around the can while keeping the branding crisp and readable throughout the motion.",
+    "duration": "0:16",
+    "resolution": "HD (1920 × 1080)",
+    "role": "3D Artist",
+    "year": "2024",
+    "youtubeId": "GcpdWjSZhjg"
+  },
+  {
+    "id": "ultimo-ad-1",
+    "title": "Ultimo Ad1",
+    "category": "Ultimo",
+    "categorySlug": "ultimo",
+    "video": "/videos/ultimo-ad-1.mp4",
+    "thumbnail": "/thumbnails/ultimo-ad-1.jpg",
+    "software": [
+      "After Effects",
+      "Nuke",
+      "Blender"
+    ],
+    "techniques": [
+      "Keying",
+      "3D Modeling",
+      "Lighting",
+      "Rendering",
+      "CGI"
+    ],
+    "overview": "Led the visual effects production for Ultimo's brand film, ensuring seamless VFX integration throughout the commercial.",
+    "challenges": "Achieving seamless integration of CG product renders with live footage in a commercial timeline without sacrificing quality.",
+    "duration": "1:20",
+    "resolution": "HD (1920 × 1080)",
+    "role": "VFX Supervisor, VFX Artist",
+    "year": "2022",
+    "youtubeId": "UUdqxFeOqrY"
+  },
+  {
+    "id": "ultimo-ad-2",
+    "title": "Ultimo Ad2",
+    "category": "Ultimo",
+    "categorySlug": "ultimo",
+    "video": "/videos/ultimo-ad-2.mp4",
+    "thumbnail": "/thumbnails/ultimo-ad-2.jpg",
+    "software": [
+      "After Effects",
+      "Nuke",
+      "Blender"
+    ],
+    "techniques": [
+      "Keying",
+      "3D Modeling",
+      "Lighting",
+      "Rendering",
+      "CGI"
+    ],
+    "overview": "VFX Supervisor and VFX Artist for Ultimo's brand advertisement, delivering seamless visual effects that enhanced the brand's premium interior design and veneer showcase.",
+    "challenges": "Raising the production value over the first ad while working within the same constraints, requiring more creative solutions to achieve a premium result.",
+    "duration": "0:50",
+    "resolution": "HD (1920 × 1080)",
+    "role": "VFX Supervisor, VFX Artist",
+    "year": "2022",
+    "youtubeId": "DA5HNq77avg"
+  },
+  {
+    "id": "fab-decor",
+    "title": "Fab Decor",
+    "category": "Video Editing",
+    "categorySlug": "editing",
+    "video": "/videos/fab-decor.mp4",
+    "thumbnail": "/thumbnails/fab-decor.jpg",
+    "software": [
+      "Adobe Premiere Pro",
+      "After Effects"
+    ],
+    "techniques": [
+      "Commercial Editing",
+      "Color Grading",
+      "Transitions",
+      "Sound Design"
+    ],
+    "overview": "A promotional brand video crafted to showcase premium interior design solutions through clean editing, cinematic pacing, and visually engaging transitions.",
+    "challenges": "Matching diverse shot styles from different shoots into a cohesive visual language, and developing a signature motion graphic style for the brand.",
+    "duration": "0:34",
+    "resolution": "HD (1920 × 1080)",
+    "role": "Video Editor",
+    "year": "2023",
+    "youtubeId": "okyB5CeU15Y"
+  },
+  {
+    "id": "gameplay-edits",
+    "title": "Gameplay Edits",
+    "category": "Video Editing",
+    "categorySlug": "editing",
+    "video": "/videos/gameplay-edits.mp4",
+    "thumbnail": "/thumbnails/gameplay-edits.jpg",
+    "software": [
+      "Adobe Premiere Pro",
+      "After Effects"
+    ],
+    "techniques": [
+      "Gaming Montage Editing",
+      "Motion Graphics",
+      "Speed Ramping",
+      "Sound Design",
+      "Visual Effects"
+    ],
+    "overview": "A compilation of high-energy gaming edits featuring engaging visuals designed to enhance gameplay highlights and audience retention.",
+    "challenges": "Maintaining energy and pacing across long gaming sessions while selecting the most cinematic moments and creating smooth audio transitions.",
+    "duration": "1:52",
+    "resolution": "HD (1920 × 1080)",
+    "role": "Video Editor",
+    "year": "2021–2026",
+    "youtubeId": "UAr_7Oxwetg"
+  },
+  {
+    "id": "talking-head-reels",
+    "title": "Talking Head Reels",
+    "category": "Video Editing",
+    "categorySlug": "editing",
+    "video": "/videos/talking-head-reels.mp4",
+    "thumbnail": "/thumbnails/talking-head-reels.jpg",
+    "software": [
+      "Adobe Premiere Pro",
+      "After Effects"
+    ],
+    "techniques": [
+      "Short-form Editing",
+      "Motion Graphics",
+      "Animated Captions",
+      "Color Correction",
+      "Audio Enhancement"
+    ],
+    "overview": "A collection of short-form social media reels focused on delivering engaging content through clean editing, animated captions, seamless transitions, and polished visual presentation.",
+    "challenges": "Making static interview footage visually engaging through strategic B-roll insertion, graphic overlays, and rhythm-based editing.",
+    "duration": "1:18",
+    "resolution": "HD (1920 × 1080)",
+    "role": "Video Editor",
+    "year": "2025",
+    "youtubeId": "Tj_Tw-zFj7s"
+  },
+  {
+    "id": "biker-vlog",
+    "title": "Biker Vlog",
+    "category": "Video Editing",
+    "categorySlug": "editing",
+    "video": "/videos/biker-vlog.mp4",
+    "thumbnail": "/thumbnails/biker-vlog.jpg",
+    "software": [
+      "Adobe Premiere Pro",
+      "After Effects"
+    ],
+    "techniques": [
+      "Vlog Editing",
+      "Cinematic Color Grading",
+      "Speed Ramping",
+      "Audio Mixing",
+      "Storytelling"
+    ],
+    "overview": "A cinematic mountain biking vlog capturing the excitement of off-road trails, scenic landscapes, and the thrill of cycling through dynamic editing and immersive visual storytelling.",
+    "challenges": "Stabilizing footage from helmet cameras while preserving the raw, kinetic energy of riding. Color matching across dramatically different lighting conditions.",
+    "duration": "11:45",
+    "resolution": "HD (1920 × 1080)",
+    "role": "Video Editor",
+    "year": "2024",
+    "youtubeId": "in6k7S3cwBs"
+  },
+  {
+    "id": "chhath-vlog",
+    "title": "Chhath Vlog",
+    "category": "Video Editing",
+    "categorySlug": "editing",
+    "video": "/videos/chhath-vlog.mp4",
+    "thumbnail": "/thumbnails/chhath-vlog.jpg",
+    "software": [
+      "Adobe Premiere Pro",
+      "After Effects"
+    ],
+    "techniques": [
+      "Vlog Editing",
+      "Documentary Editing",
+      "Colour Grading",
+      "Sound Design",
+      "Visual Storytelling"
+    ],
+    "overview": "A documentary-style travel vlog capturing the traditions, atmosphere, and cultural significance of the Chhath festival through immersive visuals and cinematic storytelling.",
+    "challenges": "Capturing the mood of a sacred festival respectfully while creating compelling visual storytelling that honors the cultural significance of the event.",
+    "duration": "5:44",
+    "resolution": "HD (1920 × 1080)",
+    "role": "Video Editor",
+    "year": "2023",
+    "youtubeId": "KyiYMJ1vJsY"
+  },
+  {
+    "id": "sikka",
+    "title": "Sikka",
+    "category": "Short Films",
+    "categorySlug": "shortfilm",
+    "video": "/videos/sikka.mp4",
+    "thumbnail": "/thumbnails/sikka.jpg",
+    "software": [
+      "Blender",
+      "After Effects"
+    ],
+    "techniques": [
+      "3D Modeling",
+      "Texturing",
+      "Rigging",
+      "Animation",
+      "Lighting",
+      "Rendering",
+      "Compositing",
+      "CGI"
+    ],
+    "overview": "A fully CGI 3D short film showcasing cinematic storytelling through detailed environments, character animation, lighting, and high-quality visual effects.",
+    "challenges": "Translating an abstract concept into concrete visual storytelling while balancing cinematic ambition with limited production resources.",
+    "duration": "2:16",
+    "resolution": "HD (1920 × 1080)",
+    "role": "Director, 3D Artist, Animator, Lighting Artist, Compositor",
+    "year": "2023",
+    "youtubeId": "Q8r-ZK24GMY"
+  },
+  {
+    "id": "colors",
+    "title": "Colors",
+    "category": "Short Films",
+    "categorySlug": "shortfilm",
+    "video": "/videos/colors.mp4",
+    "thumbnail": "/thumbnails/colors.jpg",
+    "software": [
+      "DaVinci Resolve",
+      "Adobe Premiere Pro",
+      "After Effects"
+    ],
+    "techniques": [
+      "Cinematography",
+      "Color Theory",
+      "Creative Lighting",
+      "Camera Composition",
+      "Color Grading",
+      "Visual Storytelling"
+    ],
+    "overview": "A visually expressive narrative short film that explores emotion and storytelling through a carefully crafted color palette, cinematic lighting, and intentional composition, using color as a core narrative element.",
+    "challenges": "Designing a consistent color language system and then executing it in post without the story feeling heavy-handed or didactic.",
+    "duration": "3:01",
+    "resolution": "HD (1920 × 1080)",
+    "role": "Director of Photography (DOP)",
+    "year": "2024",
+    "youtubeId": "mZ-ebFHuUV4"
+  },
+  {
+    "id": "vfx-compilation",
+    "title": "VFX Compilation",
+    "category": "VFX",
+    "categorySlug": "vfx",
+    "video": "/videos/vfx-compilation.mp4",
+    "thumbnail": "/thumbnails/vfx-compilation.jpg",
+    "software": [
+      "Unreal Engine 5",
+      "Nuke",
+      "After Effects",
+      "Blender"
+    ],
+    "techniques": [
+      "Set Extensions",
+      "Green Screen Compositing",
+      "Keying",
+      "Camera Tracking",
+      "CGI Integration",
+      "Simulations",
+      "3D Animation",
+      "Lighting",
+      "Rendering",
+      "Compositing"
+    ],
+    "overview": "A curated showcase of visual effects work created across multiple projects, featuring a diverse range of techniques including Unreal Engine environments, set extensions, green screen replacements, simulations, animation, and cinematic compositing.",
+    "challenges": "Matching VFX elements to real-world lighting conditions across diverse shooting scenarios, from outdoor daylight to interior practical lighting.",
+    "duration": "TBD",
+    "resolution": "HD (1920 × 1080)",
+    "role": "VFX Artist",
+    "year": "2024–2026",
+    "youtubeId": "bq2MOo06i94"
+  },
+  {
+    "id": "dopdi-project",
+    "title": "Dopdi Project",
+    "category": "VFX",
+    "categorySlug": "vfx",
+    "video": "/videos/dopdi-project.mp4",
+    "thumbnail": "/thumbnails/dopdi-project.jpg",
+    "software": [
+      "Nuke",
+      "After Effects"
+    ],
+    "techniques": [
+      "Keying",
+      "Camera Tracking",
+      "Set Extensions",
+      "Compositing",
+      "CGI Integration"
+    ],
+    "overview": "A VFX-driven short film featuring seamless set extensions that expanded practical environments and enhanced the visual scale of key scenes through integrated digital environments.",
+    "challenges": "Integrating CG elements with handheld footage while maintaining tracking accuracy and realistic lighting integration throughout.",
+    "duration": "1:54",
+    "resolution": "HD (1920 × 1080)",
+    "role": "VFX Artist",
+    "year": "2026",
+    "youtubeId": "Oai0fhyOLeo"
+  },
+  {
+    "id": "green-screen",
+    "title": "Green Screen",
+    "category": "VFX",
+    "categorySlug": "vfx",
+    "video": "/videos/green-screen.mp4",
+    "thumbnail": "/thumbnails/green-screen.jpg",
+    "software": [
+      "Nuke",
+      "After Effects",
+      "Blender",
+      "Unreal Engine 5"
+    ],
+    "techniques": [
+      "Keying",
+      "Green Screen Compositing",
+      "Rotoscoping",
+      "Edge Refinement",
+      "Color Matching",
+      "Matte Extraction",
+      "Compositing"
+    ],
+    "overview": "A compilation showcasing green screen compositing work across multiple projects, highlighting seamless background replacements, clean keying, realistic integration, and polished compositing techniques.",
+    "challenges": "Achieving clean keys with uneven lighting conditions and fine detail preservation while integrating subjects into complex moving backgrounds.",
+    "duration": "0:19",
+    "resolution": "HD (1920 × 1080)",
+    "role": "VFX Artist",
+    "year": "2025",
+    "youtubeId": "gjGRPkbahbI"
+  },
+  {
+    "id": "simulations",
+    "title": "Simulations",
+    "category": "VFX",
+    "categorySlug": "vfx",
+    "video": "/videos/simulations.mp4",
+    "thumbnail": "/thumbnails/simulations.jpg",
+    "software": [
+      "Blender",
+      "Unreal Engine 5",
+      "Nuke"
+    ],
+    "techniques": [
+      "Rigid Body Simulation",
+      "Fluid Simulation",
+      "Water Simulation",
+      "Smoke Simulation",
+      "Particle Systems",
+      "Lighting",
+      "Rendering",
+      "Compositing"
+    ],
+    "overview": "A compilation showcasing physics-based simulation work, featuring realistic rigid body, fluid dynamics, and volumetric smoke effects created for cinematic visual effects and motion graphics projects.",
+    "challenges": "Baking complex simulations at production quality while keeping iteration times manageable, and integrating sim results with live footage believably.",
+    "duration": "TBD",
+    "resolution": "HD (1920 × 1080)",
+    "role": "VFX Artist",
+    "year": "2024–2026",
+    "youtubeId": "4UNIRZEM0Pk"
+  },
+  {
+    "id": "glitch",
+    "title": "Glitch",
+    "category": "Short Films",
+    "categorySlug": "shortfilm",
+    "video": "/videos/glitch.mp4",
+    "thumbnail": "/thumbnails/glitch.jpg",
+    "software": [
+      "DaVinci Resolve",
+      "Adobe Premiere Pro",
+      "After Effects"
+    ],
+    "techniques": [
+      "Cinematography",
+      "Horror Lighting",
+      "Camera Composition",
+      "Atmospheric Lighting",
+      "Color Grading",
+      "Visual Storytelling"
+    ],
+    "overview": "A horror short film that follows a student who becomes haunted by a malevolent entity emerging from his computer, blending psychological tension with supernatural horror in a technology-driven narrative.",
+    "challenges": "",
+    "duration": "3:35",
+    "resolution": "HD (1920 × 1080)",
+    "role": "Director of Photography (DOP)",
+    "year": "2024",
+    "youtubeId": "JvQCnapq9iE"
+  }
+]
