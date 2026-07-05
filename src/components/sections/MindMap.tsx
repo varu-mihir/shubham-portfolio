@@ -330,12 +330,19 @@ export default function MindMap() {
       // Hero exclusion ellipse (protects heading / name / subtitle / CTAs)
       const eCx = cw * 0.50, eCy = ch * 0.50;
       const eRx = cw * 0.30, eRy = ch * 0.32;
-      // Safe bounds — 80-120px margin from every viewport edge, scaled a little
-      // extra on the top to also clear the navbar + status badge.
-      const EDGE_MARGIN = Math.min(120, Math.max(80, cw * 0.06));
+      // Safe bounds — margin from every viewport edge, scaled a little
+      // extra on the top to also clear the navbar + status badge. Smaller
+      // on mobile since the capsules themselves render smaller there.
+      const EDGE_MARGIN = isMobile
+        ? Math.min(48, Math.max(28, cw * 0.05))
+        : Math.min(120, Math.max(80, cw * 0.06));
       const LEFT_PAD  = EDGE_MARGIN, RIGHT_PAD  = EDGE_MARGIN;
       const TOP_PAD   = NAVBAR_H + EDGE_MARGIN, BOT_PAD = EDGE_MARGIN;
-      const HALF_CAP  = 70; // approx half capsule width/height, kept clear of edges too
+      const HALF_CAP  = isMobile ? 44 : 70; // approx half capsule width/height, kept clear of edges too
+
+      // On mobile, keep the drift gentle and tight so capsules never wander
+      // off a small screen — same organic motion, smaller travel distance.
+      const AMP_SCALE = isMobile ? 0.38 : 1;
 
       // Compute ideal Lissajous position for each capsule
       const idealPos: {x:number;y:number}[] = ORBIT_PARAMS.map((op)=>{
@@ -343,14 +350,14 @@ export default function MindMap() {
         const anchorY = op.anchorYr * ch;
 
         // Primary Lissajous terms
-        const px1 = op.ax  * Math.sin(op.fx  * t + op.px);
-        const py1 = op.ay  * Math.cos(op.fy  * t + op.py);
+        const px1 = op.ax  * AMP_SCALE * Math.sin(op.fx  * t + op.px);
+        const py1 = op.ay  * AMP_SCALE * Math.cos(op.fy  * t + op.py);
         // Secondary Lissajous terms (irrational frequency ratio = never repeats)
-        const px2 = op.ax2 * Math.sin(op.fx2 * t + op.px2);
-        const py2 = op.ay2 * Math.cos(op.fy2 * t + op.py2);
+        const px2 = op.ax2 * AMP_SCALE * Math.sin(op.fx2 * t + op.px2);
+        const py2 = op.ay2 * AMP_SCALE * Math.cos(op.fy2 * t + op.py2);
         // Slow orbital drift (long-period circle)
-        const dx  = op.driftR * Math.cos(op.driftSpd * t + op.driftPh);
-        const dy  = op.driftR * Math.sin(op.driftSpd * t + op.driftPh);
+        const dx  = op.driftR * AMP_SCALE * Math.cos(op.driftSpd * t + op.driftPh);
+        const dy  = op.driftR * AMP_SCALE * Math.sin(op.driftSpd * t + op.driftPh);
 
         return {
           x: anchorX + px1 + px2 + dx,
@@ -428,7 +435,7 @@ export default function MindMap() {
     };
 
     floatRaf.current = requestAnimationFrame(loop);
-  }, [W, H]);
+  }, [W, H, isMobile]);
 
   useEffect(()=>{
     if (view === 'home') {
@@ -442,12 +449,9 @@ export default function MindMap() {
         el.style.opacity   = '1';
         el.style.pointerEvents = 'all';
       });
-      if (isMobile) {
-        // No drift on small screens — fixed layout keeps everything tappable
-        // and never overflows a narrow viewport.
-        cancelAnimationFrame(floatRaf.current);
-        return;
-      }
+      // Float on every screen size — on mobile the loop above scales the
+      // drift distance and safe margins down so capsules stay small, stay
+      // on-screen, and remain easy to tap.
       const t = setTimeout(() => startFloat(), 120);
       return () => { clearTimeout(t); cancelAnimationFrame(floatRaf.current); };
     } else {
@@ -548,7 +552,8 @@ export default function MindMap() {
   },[]);
 
   return (
-    <div ref={rootRef} className="relative w-full overflow-hidden mm-root" style={{background:'#03030c'}}>
+    <div ref={rootRef} className="relative w-full overflow-hidden mm-root" style={{background:'#03030c'}}
+      onClick={()=>{ if(view==='expanded') goHome(); }}>
       <canvas ref={bgRef}    className="absolute inset-0 w-full h-full pointer-events-none" style={{zIndex:0}}/>
       <canvas ref={constRef} className="absolute inset-0 w-full h-full pointer-events-none" style={{zIndex:1}}/>
       <canvas ref={partRef}  className="absolute inset-0 w-full h-full pointer-events-none" style={{zIndex:2}}/>
@@ -655,9 +660,9 @@ export default function MindMap() {
           <div key={cat.slug}
             ref={el=>{capEls.current[i]=el;}}
             onClick={(e)=>expandCat(cat,i,e)}
-            className="absolute flex items-center gap-2.5 rounded-full cursor-pointer select-none"
+            className="absolute flex items-center gap-1.5 md:gap-2.5 rounded-full cursor-pointer select-none"
             style={{
-              padding:'13px 24px',
+              padding: isMobile ? '8px 14px' : '13px 24px',
               background:cat.bg, border:`1.5px solid ${cat.border}`,
               boxShadow:`0 0 20px ${cat.glow}`, backdropFilter:'blur(16px)',
               left: ANCHORS[i].xr * 100 + '%',
@@ -668,9 +673,9 @@ export default function MindMap() {
               pointerEvents: view==='home' ? 'all' : 'none',
             }}
           >
-            <span style={{fontSize:16,color:cat.color}}>{cat.icon}</span>
-            <span className="font-display font-semibold text-sm text-white">{cat.label}</span>
-            <span className="font-mono text-[10.5px]" style={{color:'rgba(255,255,255,.3)'}}>
+            <span style={{fontSize: isMobile ? 12 : 16, color:cat.color}}>{cat.icon}</span>
+            <span className="font-display font-semibold text-white" style={{fontSize: isMobile ? 11 : 14}}>{cat.label}</span>
+            <span className="font-mono" style={{fontSize: isMobile ? 9 : 10.5, color:'rgba(255,255,255,.3)'}}>
               {String(tickVals[i]).padStart(2,'0')}
             </span>
           </div>
@@ -690,7 +695,7 @@ export default function MindMap() {
           const amp = isMobile ? 0 : FLOAT_AMPLITUDE;
           return (
           <motion.div key={proj.id}
-            onClick={()=>{setActiveProj(proj);setView('modal');}}
+            onClick={(e)=>{e.stopPropagation();setActiveProj(proj);setView('modal');}}
             onHoverStart={()=>{
               setHoveredProjIdx(i);
               const centerEl=capEls.current[activeCatIdxRef.current];
@@ -757,13 +762,15 @@ export default function MindMap() {
         {view==='modal'&&activeProj&&activeCat&&(
           <motion.div className="absolute inset-0 flex items-center justify-center p-5"
             style={{zIndex:40,background:'rgba(0,0,0,.84)',backdropFilter:'blur(18px)'}}
-            initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}}>
+            initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}}
+            onClick={()=>setView('expanded')}>
             <motion.div className="relative rounded-2xl w-full overflow-y-auto"
               style={{maxWidth:560,maxHeight:'90%',background:'rgba(5,5,18,.97)',
                 border:`1.5px solid ${activeCat.border}`,padding:'28px',
                 boxShadow:`0 0 60px ${activeCat.glow}`}}
               initial={{scale:.86,y:30,opacity:0}} animate={{scale:1,y:0,opacity:1}} exit={{scale:.86,y:20,opacity:0}}
-              transition={{duration:.42,ease:[.16,1,.3,1]}}>
+              transition={{duration:.42,ease:[.16,1,.3,1]}}
+              onClick={(e)=>e.stopPropagation()}>
               <button onClick={()=>setView('expanded')}
                 className="inline-flex items-center gap-1.5 font-mono text-[11px] text-white/40 hover:text-white glass border border-white/8 px-3 py-1.5 rounded-full transition-all mb-4">
                 ← Back to projects
