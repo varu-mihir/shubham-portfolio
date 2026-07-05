@@ -85,13 +85,19 @@ const NAVBAR_H = 72;
    Every expanded-category radial layout is derived from these constants,
    so radius, spacing and float motion are always mathematically
    consistent — no hardcoded per-capsule positions anywhere. ──────────── */
-const CIRCLE_MIN_RADIUS   = 210;   // never smaller than this, even on tiny screens — big
-                                    // enough to clear the center capsule once it scales up
-                                    // 1.65x on expand, so small categories (VFX, Video
-                                    // Editing) never overlap/touch the center pill
-const CIRCLE_DESIRED_GAP  = 220;   // ideal chord distance between neighboring capsules
-const CIRCLE_EDGE_PAD     = 28;    // min gap from a capsule's edge to the viewport edge
-const CIRCLE_HALF_CAP     = 85;    // approx half-width of a capsule (incl. label)
+const CIRCLE_MIN_RADIUS        = 210;   // never smaller than this, even on tiny screens — big
+                                          // enough to clear the center capsule once it scales up
+                                          // 1.65x on expand, so small categories (VFX, Video
+                                          // Editing) never overlap/touch the center pill
+const CIRCLE_DESIRED_GAP       = 220;   // ideal chord distance between neighboring capsules
+const CIRCLE_EDGE_PAD          = 28;    // min gap from a capsule's edge to the viewport edge
+const CIRCLE_HALF_CAP          = 85;    // approx half-width of a capsule (incl. label)
+// Mobile equivalents — capsules render smaller there (see project-capsule
+// style below), so the ring itself can sit tighter without overlapping.
+const CIRCLE_MIN_RADIUS_MOBILE   = 118;
+const CIRCLE_DESIRED_GAP_MOBILE  = 108;
+const CIRCLE_EDGE_PAD_MOBILE     = 14;
+const CIRCLE_HALF_CAP_MOBILE     = 52;
 const FLOAT_AMPLITUDE     = 9;     // px of gentle radial drift (kept inside the 5-15px range)
 const FLOAT_DURATION      = 6.4;   // seconds per float cycle — identical for every capsule
 
@@ -102,13 +108,17 @@ interface CirclePos { x:number; y:number; ux:number; uy:number; }
  *  desired spacing so more capsules automatically get more room, and is
  *  clamped so nothing ever escapes the viewport.
  *  angle = (360 / n) × index, offset -90° so index 0 starts at the top. */
-function computeCirclePositions(n:number, cw:number, ch:number): {positions:CirclePos[]; radius:number; cx:number; cy:number} {
+function computeCirclePositions(n:number, cw:number, ch:number, isMobile=false): {positions:CirclePos[]; radius:number; cx:number; cy:number} {
   const cx = cw / 2, cy = ch / 2;
-  const availW = cw - 2 * (CIRCLE_EDGE_PAD + CIRCLE_HALF_CAP);
-  const availH = ch - 2 * (CIRCLE_EDGE_PAD + CIRCLE_HALF_CAP) - NAVBAR_H;
-  const maxRadius = Math.max(70, Math.min(availW, availH) / 2);
-  const desiredRadius = n > 1 ? CIRCLE_DESIRED_GAP / (2 * Math.sin(Math.PI / n)) : 170;
-  const radius = Math.min(maxRadius, Math.max(CIRCLE_MIN_RADIUS, desiredRadius));
+  const edgePad  = isMobile ? CIRCLE_EDGE_PAD_MOBILE  : CIRCLE_EDGE_PAD;
+  const halfCap  = isMobile ? CIRCLE_HALF_CAP_MOBILE  : CIRCLE_HALF_CAP;
+  const minRad   = isMobile ? CIRCLE_MIN_RADIUS_MOBILE  : CIRCLE_MIN_RADIUS;
+  const gap      = isMobile ? CIRCLE_DESIRED_GAP_MOBILE : CIRCLE_DESIRED_GAP;
+  const availW = cw - 2 * (edgePad + halfCap);
+  const availH = ch - 2 * (edgePad + halfCap) - NAVBAR_H;
+  const maxRadius = Math.max(60, Math.min(availW, availH) / 2);
+  const desiredRadius = n > 1 ? gap / (2 * Math.sin(Math.PI / n)) : (isMobile ? 95 : 170);
+  const radius = Math.min(maxRadius, Math.max(minRad, desiredRadius));
   const positions = Array.from({ length: n }, (_, i) => {
     const angleDeg = -90 + (360 / n) * i;
     const angleRad = angleDeg * (Math.PI / 180);
@@ -496,7 +506,7 @@ export default function MindMap() {
     if(cl){
       cl.style.transition='left .5s cubic-bezier(.16,1,.3,1),top .5s cubic-bezier(.16,1,.3,1),transform .5s cubic-bezier(.16,1,.3,1),box-shadow .4s';
       cl.style.left=W()/2+'px'; cl.style.top=H()/2+'px';
-      cl.style.transform='translate(-50%,-50%) scale(1.65) rotate(0deg)';
+      cl.style.transform=`translate(-50%,-50%) scale(${isMobile ? 1.25 : 1.65}) rotate(0deg)`;
       cl.style.boxShadow=`0 0 50px ${cat.glow},0 0 100px ${cat.glow}`;
       cl.style.zIndex='15'; cl.style.pointerEvents='none';
     }
@@ -506,12 +516,12 @@ export default function MindMap() {
     const ch=rootRef.current?.offsetHeight||600;
     const n=getHomeProjects(cat).length;
     // Mathematically perfect circle: equal radius + equal angular spacing for every capsule.
-    const {positions,cx,cy}=computeCirclePositions(n,cw,ch);
+    const {positions,cx,cy}=computeCirclePositions(n,cw,ch,isMobile);
     setProjPos(positions);
     setCircleCenter({x:cx,y:cy});
     activeCatIdxRef.current=idx;
     setTimeout(()=>{setActiveCat(cat);setView('expanded');},520);
-  },[view,W,H,spawnRipple]);
+  },[view,W,H,spawnRipple,isMobile]);
 
   /* ── Keep the circle perfectly centered & evenly spaced on resize ── */
   useEffect(()=>{
@@ -520,7 +530,7 @@ export default function MindMap() {
     const recalc=()=>{
       const cw=rootRef.current?.offsetWidth||900;
       const ch=rootRef.current?.offsetHeight||600;
-      const {positions,cx,cy}=computeCirclePositions(getHomeProjects(activeCat).length,cw,ch);
+      const {positions,cx,cy}=computeCirclePositions(getHomeProjects(activeCat).length,cw,ch,isMobile);
       setProjPos(positions);
       setCircleCenter({x:cx,y:cy});
       const cl=capEls.current[activeCatIdxRef.current];
@@ -528,7 +538,7 @@ export default function MindMap() {
     };
     window.addEventListener('resize',recalc);
     return ()=>window.removeEventListener('resize',recalc);
-  },[view,activeCat]);
+  },[view,activeCat,isMobile]);
 
   const goHome = useCallback(()=>{
     setView('home'); setActiveCat(null); setActiveProj(null); setProjPos([]); setHoveredProjIdx(null);
@@ -708,7 +718,7 @@ export default function MindMap() {
             }}
             className="absolute flex flex-col items-center justify-center rounded-full cursor-pointer select-none"
             style={{
-              padding:'11px 18px',
+              padding: isMobile ? '7px 12px' : '11px 18px',
               background:'rgba(255,255,255,.04)',
               border:`1.5px solid ${activeCat.border}`,
               boxShadow: hoveredProjIdx===i
@@ -716,7 +726,7 @@ export default function MindMap() {
                 : `0 0 16px ${activeCat.glow.replace('.6)','.3)')}`,
               backdropFilter:'blur(12px)',
               left:pos?.x??W()/2, top:pos?.y??H()/2,
-              minWidth:110, maxWidth:150, textAlign:'center',
+              minWidth: isMobile ? 76 : 110, maxWidth: isMobile ? 98 : 150, textAlign:'center',
               zIndex:12,
               transition:'box-shadow .3s ease',
             }}
@@ -736,11 +746,11 @@ export default function MindMap() {
             }}
             whileHover={{scale:1.1,y:-3}} whileTap={{scale:.93}}
           >
-            <span className="font-display font-semibold text-xs text-white"
-              style={{whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis',maxWidth:128}}>
+            <span className="font-display font-semibold text-white"
+              style={{whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis',maxWidth: isMobile ? 84 : 128, fontSize: isMobile ? 10 : 12}}>
               {proj.title}
             </span>
-            <LiveDurationLabel proj={proj} color={activeCat.color}/>
+            <LiveDurationLabel proj={proj} color={activeCat.color} small={isMobile}/>
           </motion.div>
           );
         })}
@@ -760,36 +770,37 @@ export default function MindMap() {
       {/* Video modal */}
       <AnimatePresence>
         {view==='modal'&&activeProj&&activeCat&&(
-          <motion.div className="absolute inset-0 flex items-center justify-center p-5"
+          <motion.div className="absolute inset-0 flex items-center justify-center p-3 md:p-5"
             style={{zIndex:40,background:'rgba(0,0,0,.84)',backdropFilter:'blur(18px)'}}
             initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}}
             onClick={()=>setView('expanded')}>
             <motion.div className="relative rounded-2xl w-full overflow-y-auto"
-              style={{maxWidth:560,maxHeight:'90%',background:'rgba(5,5,18,.97)',
-                border:`1.5px solid ${activeCat.border}`,padding:'28px',
+              style={{maxWidth: isMobile ? 380 : 560,maxHeight:'88%',background:'rgba(5,5,18,.97)',
+                border:`1.5px solid ${activeCat.border}`,padding: isMobile ? '16px' : '28px',
                 boxShadow:`0 0 60px ${activeCat.glow}`}}
               initial={{scale:.86,y:30,opacity:0}} animate={{scale:1,y:0,opacity:1}} exit={{scale:.86,y:20,opacity:0}}
               transition={{duration:.42,ease:[.16,1,.3,1]}}
               onClick={(e)=>e.stopPropagation()}>
               <button onClick={()=>setView('expanded')}
-                className="inline-flex items-center gap-1.5 font-mono text-[11px] text-white/40 hover:text-white glass border border-white/8 px-3 py-1.5 rounded-full transition-all mb-4">
+                className="inline-flex items-center gap-1.5 font-mono text-white/40 hover:text-white glass border border-white/8 rounded-full transition-all"
+                style={{fontSize: isMobile ? 10 : 11, padding: isMobile ? '5px 10px' : '6px 12px', marginBottom: isMobile ? 10 : 16}}>
                 ← Back to projects
               </button>
-              <p className="font-mono text-[10px] tracking-[.22em] uppercase mb-1.5"
-                style={{color:activeCat.color}}>{activeCat.label}</p>
-              <h3 className="font-display font-bold text-xl text-white mb-1">{activeProj.title}</h3>
-              <p className="font-mono text-xs text-white/30 mb-2">{activeProj.role}</p>
-              <p className="font-body text-sm text-white/48 leading-relaxed mb-4">{activeProj.desc}</p>
+              <p className="font-mono tracking-[.22em] uppercase" style={{color:activeCat.color, fontSize: isMobile ? 9 : 10, marginBottom: isMobile ? 4 : 6}}>{activeCat.label}</p>
+              <h3 className="font-display font-bold text-white" style={{fontSize: isMobile ? 16 : 20, marginBottom: isMobile ? 2 : 4}}>{activeProj.title}</h3>
+              <p className="font-mono text-white/30" style={{fontSize: isMobile ? 10 : 12, marginBottom: isMobile ? 6 : 8}}>{activeProj.role}</p>
+              <p className="font-body text-white/48 leading-relaxed" style={{fontSize: isMobile ? 12 : 14, marginBottom: isMobile ? 10 : 16}}>{activeProj.desc}</p>
               <VideoPlayer
                 youtubeId={activeProj.yt || undefined}
                 src={`/videos/${activeProj.id}.mp4`}
                 poster={`/thumbnails/${activeProj.id}.jpg`}
                 title={activeProj.title}
-                className="w-full aspect-video mb-4"/>
-              <div className="flex gap-2 flex-wrap mb-3">
+                className={`w-full aspect-video ${isMobile ? 'mb-3' : 'mb-4'}`}/>
+              <div className="flex gap-2 flex-wrap" style={{marginBottom: isMobile ? 8 : 12}}>
                 {[{l:'Duration',v:liveDuration || activeProj.dur},{l:'Resolution',v:activeProj.res}].map(({l,v})=>(
-                  <div key={l} className="px-3 py-1 rounded-full text-xs font-mono"
-                    style={{background:'rgba(255,255,255,.04)',border:'1px solid rgba(255,255,255,.08)',color:'rgba(255,255,255,.42)'}}>
+                  <div key={l} className="rounded-full font-mono"
+                    style={{background:'rgba(255,255,255,.04)',border:'1px solid rgba(255,255,255,.08)',color:'rgba(255,255,255,.42)',
+                      padding: isMobile ? '4px 10px' : '4px 12px', fontSize: isMobile ? 10 : 12}}>
                     <span className="text-white/25 mr-1">{l}</span>{v}
                   </div>
                 ))}
@@ -809,10 +820,10 @@ export default function MindMap() {
    each ring capsule fetches the real duration straight from YouTube (same
    mechanism the modal already uses) and falls back to the typed value only
    while that lookup is in flight. ─────────────────────────────────────── */
-function LiveDurationLabel({ proj, color }: { proj: Proj; color: string }) {
+function LiveDurationLabel({ proj, color, small }: { proj: Proj; color: string; small?: boolean }) {
   const liveDuration = useYouTubeDuration(proj.yt || null);
   return (
-    <span className="font-mono text-[10px] mt-0.5" style={{ color }}>
+    <span className="font-mono mt-0.5" style={{ color, fontSize: small ? 9 : 10 }}>
       ▶ {liveDuration || proj.dur}
     </span>
   );
